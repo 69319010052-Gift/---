@@ -1,0 +1,9 @@
+{
+  "name": "smart-vehicle-security",
+  "version": "1.0.0",
+  "description": "ระบบรักษาความปลอดภัยและตรวจสอบยานพาหนะเข้า-ออกอัจฉริยะ วิทยาลัยเทคโนโลยีพณิชยการ",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve ."
+  }
+}

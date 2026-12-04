@@ -1,23 +1,172 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="th">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Index</title>
+    <title>ระบบรักษาความปลอดภัยและตรวจสอบยานพาหนะเข้า-ออกอัจฉริยะ | วิทยาลัยเทคโนโลยีพณิชยการ</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <!-- Google Fonts: Prompt สำหรับภาษาไทยที่ทันสมัยและอ่านง่าย -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons สำหรับไอคอนระดับ Enterprise -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="src/css/style.css">
 </head>
-<header>
-        <h2>เว็บไซต์ของฉัน</h2>
-        <nav>
-            <a href="/index.html">หน้าแรก</a> | 
-            <a href="../pages/aboutus.html">เกี่ยวกับเรา</a> | 
-            <a href="../pages/contactus.html">ติดต่อเรา</a>    |
-            <a href="../pages/checkin.html">เช็คอินเข้า-ออก</a> |
-            <a href="../pages/history.html">ประวัติและรายงานการเข้าใช้</a>
-        </nav>
+<body>
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="container nav-content">
+            <a href="index.html" class="brand">
+                <div class="brand-icon"><i class="ph-fill ph-shield-check"></i></div>
+                <div class="brand-text">
+                    <h1>SMART GATE SECURITY</h1>
+                    <span>วิทยาลัยเทคโนโลยีพณิชยการ</span>
+                </div>
+            </a>
+            <nav class="nav-links" id="navLinks">
+                <a href="index.html" class="active"><i class="ph ph-car"></i> ลงทะเบียน & ตรวจสอบรถ</a>
+                <a href="pages/about.html"><i class="ph ph-info"></i> ระเบียบ & ข้อมูลระบบ</a>
+                <a href="pages/contact.html"><i class="ph ph-phone-call"></i> ติดต่อศูนย์ รปภ.</a>
+            </nav>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="เปิดเมนู">
+                <i class="ph ph-list"></i>
+            </button>
+        </div>
     </header>
-    
-</body>
-    <h1>Kanokwan supaphichai</h1> 
-    <h1>HIT1/2 No4</h1>
+
+    <!-- Main Content -->
+    <main class="container main-wrapper">
+        <!-- Dashboard Summary Cards -->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon blue"><i class="ph-fill ph-car-profile"></i></div>
+                <div class="stat-info">
+                    <span class="stat-label">ยานพาหนะในพื้นที่ขณะนี้</span>
+                    <h2 class="stat-value" id="statInside">0</h2>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon green"><i class="ph-fill ph-sign-in"></i></div>
+                <div class="stat-info">
+                    <span class="stat-label">ลงทะเบียนเข้าวันนี้</span>
+                    <h2 class="stat-value" id="statTodayIn">0</h2>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon orange"><i class="ph-fill ph-identification-badge"></i></div>
+                <div class="stat-info">
+                    <span class="stat-label">ผู้มาติดต่อ / เข้าอบรม</span>
+                    <h2 class="stat-value" id="statVisitor">0</h2>
+                </div>
+            </div>
+        </section>
+
+        <!-- Workspace Grid: Form (Left) & Real-time Log (Right) -->
+        <div class="workspace-grid">
+            <!-- Form Section -->
+            <section class="card form-section">
+                <div class="card-header">
+                    <h3><i class="ph-fill ph-clipboard-text"></i> ลงทะเบียนยานพาหนะ / ผู้เข้าอบรม</h3>
+                    <p>กรอกข้อมูลให้ครบถ้วนเพื่อบันทึกการผ่านเข้า-ออกพื้นที่วิทยาลัยฯ</p>
+                </div>
+
+                <form id="vehicleForm" class="modern-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="plateNumber">หมายเลขทะเบียนรถ <span class="req">*</span></label>
+                            <input type="text" id="plateNumber" placeholder="เช่น 1กข 1234" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="province">จังหวัด <span class="req">*</span></label>
+                            <input type="text" id="province" placeholder="เช่น กรุงเทพมหานคร" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="vehicleType">ประเภทยานพาหนะ <span class="req">*</span></label>
+                            <select id="vehicleType" required>
+                                <option value="รถยนต์ส่วนบุคคล">รถยนต์ส่วนบุคคล</option>
+                                <option value="รถจักรยานยนต์">รถจักรยานยนต์</option>
+                                <option value="รถตู้ / รถบัสคณะอบรม">รถตู้ / รถบัสคณะอบรม</option>
+                                <option value="รถขนส่ง / พัสดุ">รถขนส่ง / พัสดุ</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="driverRole">สถานะผู้ขับขี่ <span class="req">*</span></label>
+                            <select id="driverRole" required>
+                                <option value="ผู้เข้าอบรม / สัมมนา">ผู้เข้าอบรม / สัมมนา</option>
+                                <option value="ผู้มาติดต่อราชการ">ผู้มาติดต่อราชการ</option>
+                                <option value="บุคลากร / อาจารย์">บุคลากร / อาจารย์</option>
+                                <option value="นักศึกษา">นักศึกษา</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fullName">ชื่อ-นามสกุล ผู้ขับขี่ / ผู้ลงทะเบียน <span class="req">*</span></label>
+                        <input type="text" id="fullName" placeholder="ระบุชื่อ-นามสกุลจริง" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone">เบอร์โทรศัพท์ติดต่อ <span class="req">*</span></label>
+                            <input type="tel" id="phone" placeholder="08X-XXX-XXXX" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="purpose">วัตถุประสงค์ / สถานที่ติดต่อ <span class="req">*</span></label>
+                            <input type="text" id="purpose" placeholder="เช่น อบรมห้องประชุมใหญ่ อาคาร 2" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block" id="submitBtn">
+                        <i class="ph-bold ph-check-circle"></i> บันทึกข้อมูลรถเข้าพื้นที่
+                    </button>
+                </form>
+            </section>
+
+            <!-- Live Monitoring Table Section -->
+            <section class="card log-section">
+                <div class="card-header flex-between">
+                    <div>
+                        <h3><i class="ph-fill ph-radar"></i> รายการตรวจสอบเข้า-ออก (Real-Time)</h3>
+                        <p>อัปเดตข้อมูลอัตโนมัติจากฐานข้อมูล Firebase</p>
+                    </div>
+                    <div class="search-box">
+                        <i class="ph ph-magnifying-glass"></i>
+                        <input type="text" id="searchInput" placeholder="ค้นหาทะเบียน / ชื่อ...">
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ทะเบียนรถ</th>
+                                <th>ผู้ขับขี่ / ประเภท</th>
+                                <th>วัตถุประสงค์</th>
+                                <th>เวลาเข้า</th>
+                                <th>สถานะ</th>
+                                <th>จัดการ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="vehicleTableBody">
+                            <tr>
+                                <td colspan="6" class="text-center loading-state">กำลังเชื่อมต่อฐานข้อมูล...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Firebase SDK (Modular v10 via CDN) -->
+    <script type="module" src="src/js/app.js"></script>
 </body>
 </html>
