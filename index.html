@@ -3,14 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ระบบรักษาความปลอดภัยและตรวจสอบยานพาหนะเข้า-ออกอัจฉริยะ | วิทยาลัยเทคโนโลยีพณิชยการ</title>
+    <title>ระบบรักษาความปลอดภัยและตรวจสอบยานพาหนะเข้า-ออกอัจฉริยะ | ATCC</title>
     <link rel="manifest" href="manifest.json">
     <link rel="icon" href="favicon.ico" type="image/x-icon">
-    <!-- Google Fonts: Prompt สำหรับภาษาไทยที่ทันสมัยและอ่านง่าย -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Phosphor Icons สำหรับไอคอนระดับ Enterprise -->
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <link rel="stylesheet" href="src/css/style.css">
 </head>
@@ -22,13 +20,21 @@
                 <div class="brand-icon"><i class="ph-fill ph-shield-check"></i></div>
                 <div class="brand-text">
                     <h1>SMART GATE SECURITY</h1>
-                    <span>วิทยาลัยเทคโนโลยีพณิชยการ</span>
+                    <span>ATCC</span>
                 </div>
             </a>
             <nav class="nav-links" id="navLinks">
                 <a href="index.html" class="active"><i class="ph ph-car"></i> ลงทะเบียน & ตรวจสอบรถ</a>
-                <a href="../pages/about.html"><i class="ph ph-info"></i> ระเบียบ & ข้อมูลระบบ</a>
-                <a href="../pages/contact.html"><i class="ph ph-phone-call"></i> ติดต่อศูนย์ รปภ.</a>
+                <a href="pages/about.html"><i class="ph ph-info"></i> ระเบียบ & ข้อมูลระบบ</a>
+                <a href="pages/contact.html"><i class="ph ph-phone-call"></i> ติดต่อศูนย์ รปภ.</a>
+                
+                <!-- ส่วนแสดงอีเมลผู้ใช้และปุ่มออกจากระบบ -->
+                <div class="user-menu">
+                    <span id="userEmailDisplay" class="user-email">กำลังตรวจสอบสิทธิ์...</span>
+                    <button type="button" id="logoutBtn" class="btn-logout">
+                        <i class="ph-bold ph-sign-out"></i> ออกจากระบบ
+                    </button>
+                </div>
             </nav>
             <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="เปิดเมนู">
                 <i class="ph ph-list"></i>
@@ -69,7 +75,7 @@
             <section class="card form-section">
                 <div class="card-header">
                     <h3><i class="ph-fill ph-clipboard-text"></i> ลงทะเบียนยานพาหนะ / ผู้เข้าอบรม</h3>
-                    <p>กรอกข้อมูลให้ครบถ้วนเพื่อบันทึกการผ่านเข้า-ออกพื้นที่วิทยาลัยฯ</p>
+                    <p>กรอกข้อมูลให้ครบถ้วนเพื่อบันทึกการผ่านเข้า-ออกพื้นที่ ATCC</p>
                 </div>
 
                 <form id="vehicleForm" class="modern-form">
