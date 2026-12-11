@@ -24,12 +24,13 @@ import {
 // 1. ตั้งค่า FIREBASE CONFIGURATION (นำค่าจาก Firebase Console มาวางแทนที่ตรงนี้)
 // =========================================================================
 const firebaseConfig = {
-    apiKey: "YOUR_API_KEY",
-    authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-    projectId: "YOUR_PROJECT_ID",
-    storageBucket: "YOUR_PROJECT_ID.appspot.com",
-    messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-    appId: "YOUR_APP_ID"
+  apiKey: "AIzaSyBBGOWD6Om0abb5UIOieZokEcAfM4cN3Tk",
+  authDomain: "db-vels.firebaseapp.com",
+  projectId: "db-vels",
+  storageBucket: "db-vels.firebasestorage.app",
+  messagingSenderId: "351546438469",
+  appId: "1:351546438469:web:22679d6798b60d603f042c",
+  measurementId: "G-VS1CR3Z6EB"
 };
 
 const app = initializeApp(firebaseConfig);
