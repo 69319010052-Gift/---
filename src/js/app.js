@@ -38,28 +38,24 @@ const googleProvider = new GoogleAuthProvider();
 const db = getFirestore(app);
 const vehiclesCollection = collection(db, "vehicle_logs");
 
-const isLoginPage = window.location.pathname.endsWith("login.html");
+// แก้บรรทัดเช็กหน้า Login (ประมาณบรรทัดที่ 32)
+const isLoginPage = window.location.pathname.includes("login");
 
-// =========================================================================
-// 2. ระบบตรวจสอบสิทธิ์การเข้าใช้งาน (AUTH ROUTE GUARD)
-// =========================================================================
+// แก้ในส่วน onAuthStateChanged (ประมาณบรรทัดที่ 37-50)
 onAuthStateChanged(auth, (user) => {
     if (user) {
-        // ถ้าล็อกอินสำเร็จแล้ว ให้เด้งไปหน้า index.html ทันที
         if (isLoginPage) {
-            window.location.href = "index.html";
+            window.location.href = "/index.html";
             return;
         }
-        // แสดงชื่อหรืออีเมลผู้ใช้ Google/Email บน Navbar
         const userEmailDisplay = document.getElementById("userEmailDisplay");
         if (userEmailDisplay) {
             userEmailDisplay.textContent = user.displayName ? `${user.displayName} (${user.email})` : user.email;
         }
         initVehicleDashboard();
     } else {
-        // ถ้ายังไม่ล็อกอิน และไม่ได้อยู่ที่หน้า login.html ให้ดีดกลับไปหน้า login.html
         if (!isLoginPage) {
-            window.location.href = "login.html";
+            window.location.href = "/pages/login.html";
         }
     }
 });
